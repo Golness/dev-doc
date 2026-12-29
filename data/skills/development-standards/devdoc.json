@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "variables": [
+    {
+      "key": "AI_DEVELOPMENT_STANDARDS_CONFIG",
+      "kind": "value",
+      "type": "path",
+      "scope": "workspace",
+      "required": false,
+      "label": "部署配置文件"
+    },
+    {
+      "key": "AI_OPENVIKING_API_KEY",
+      "kind": "credential",
+      "type": "api-key",
+      "scope": "workspace",
+      "locked": true,
+      "label": "脚本 API Key"
+    }
+  ]
+}

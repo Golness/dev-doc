@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "environments": [
+    "DEV",
+    "TEST",
+    "PRE",
+    "PROD"
+  ],
+  "variables": [
+    {
+      "key": "AI_{ENV}_ES_URL",
+      "label": "ES 地址",
+      "kind": "value",
+      "type": "url",
+      "scope": "environment",
+      "required": true
+    },
+    {
+      "key": "AI_{ENV}_ES_INDEX",
+      "label": "日志索引",
+      "kind": "value",
+      "type": "string",
+      "scope": "environment",
+      "required": true
+    },
+    {
+      "key": "AI_{ENV}_DMS_REGION",
+      "label": "DMS 区域",
+      "kind": "value",
+      "type": "string",
+      "scope": "environment"
+    },
+    {
+      "key": "AI_PROJECTS_DIR",
+      "label": "源码目录",
+      "kind": "value",
+      "type": "path",
+      "scope": "environment"
+    },
+    {
+      "key": "AI_TRACE_DIAGNOSE_OUTPUT_DIR",
+      "label": "报告目录",
+      "kind": "value",
+      "type": "path",
+      "scope": "environment",
+      "locked": true
+    },
+    {
+      "key": "ES_AUTH",
+      "label": "ES 只读账号",
+      "kind": "credential",
+      "type": "username-password",
+      "scope": "environment",
+      "required": true,
+      "bindings": {
+        "username": "AI_{ENV}_ES_USERNAME",
+        "password": "AI_{ENV}_ES_PASSWORD"
+      }
+    }
+  ]
+}

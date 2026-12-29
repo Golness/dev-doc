@@ -1,0 +1,220 @@
+.dialog {
+  box-sizing: border-box;
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(90dvh, calc(100dvh - 24px - var(--dsh-frame-overlay-top, 0px)));
+  overflow-wrap: anywhere;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: var(--dsw-elevation-prominent);
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  font-family: var(--dsw-font-family, system-ui, sans-serif);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 20px;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+:where(.dialog) :is(code, pre) {
+  font-family: inherit;
+}
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.dialog::backdrop {
+  background: var(--dsw-alias-bg-mask-1);
+  backdrop-filter: none;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-shrink: 0;
+  padding: 12px 20px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l3);
+}
+.header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.header h2 svg {
+  color: var(--dsw-alias-state-business-primary);
+  flex: none;
+}
+.body {
+  padding: 20px;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+.option {
+  justify-content: space-between;
+  text-align: left;
+}
+.optionText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.optionText small {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+.value {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 280px;
+}
+.value span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.form label {
+  color: var(--dsw-alias-label-secondary);
+}
+.form p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.wide:not(.picker) .body {
+  flex: 1;
+  overscroll-behavior: contain;
+}
+.picker {
+  height: min(65dvh, 560px);
+}
+.picker .body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+}
+.picker .body > :first-child {
+  flex-shrink: 0;
+}
+.picker .list {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.picker .list > button {
+  flex-shrink: 0;
+}
+
+.dialog.large {
+  width: min(800px, calc(100vw - 32px));
+}
+.dialog.wide {
+  width: min(960px, calc(100vw - 32px));
+  height: min(76dvh, 740px);
+}
+
+.pickerTools {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pickerChips {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.pickerChips > :last-child {
+  margin-left: auto;
+}
+.optionText {
+  flex: 1;
+}
+.dialog.formDialog {
+  width: min(600px, calc(100vw - 24px));
+}
+.dialog.formDialog .body {
+  padding: 16px 20px;
+}
+.dialog.compact {
+  width: min(400px, calc(100vw - 24px));
+}
+.dialog.compact .body {
+  padding: 14px 20px;
+}
+@media (max-height: 420px) {
+  .dialog .body {
+    padding: 8px 12px;
+  }
+  .header {
+    padding-block: 6px;
+  }
+  .dialog.wide {
+    height: min(90dvh, 740px);
+  }
+  .pickerTools {
+    gap: 4px;
+  }
+}
+
+.dialog[data-anchored='true'] {
+  position: fixed;
+  margin: 0;
+  inset: auto;
+  padding: 0;
+  max-height: calc(100dvh - var(--dsh-frame-overlay-top, 0px) - 24px);
+}
+.dialog[data-anchored='true']::backdrop {
+  background: transparent;
+}
+.dialog.formDialog {
+  background: color-mix(
+    in srgb,
+    var(--dsw-alias-bg-layer-1) 95%,
+    var(--dsw-alias-state-business-primary)
+  );
+}
+
+.dialog.full {
+  width: calc(100vw - 24px);
+  height: calc(100dvh - var(--dsh-frame-overlay-top, 0px) - 24px);
+  max-height: calc(100dvh - var(--dsh-frame-overlay-top, 0px) - 24px);
+}
+.full .body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+@media (max-width: 600px) {
+  .header,
+  .body,
+  .dialog.compact .body,
+  .dialog.formDialog .body {
+    padding-inline: 12px;
+  }
+  .dialog:not(.compact):not(.full) {
+    width: min(560px, calc(100vw - 24px));
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "name": "@local/dev-doc",
+  "version": "0.2.2",
+  "description": "Workspace document directories for DeepSeek Harness",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Golness/dev-doc.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Golness/dev-doc/issues"
+  },
+  "icon": "./dev-doc-logo.svg",
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "0.4.0-rc.1"
+  },
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "check:compat": "node scripts/check-compat.mjs",
+    "check:harness": "node scripts/check-harness.mjs",
+    "test:harness": "node scripts/test-harness.mjs",
+    "check:protocol": "node scripts/check-protocol.mjs",
+    "build": "node scripts/build.mjs",
+    "build:native": "node scripts/native.mjs",
+    "bundle": "npm run typecheck && npm run build:native && npm run build && npm pack --offline --cache .npm --pack-destination dist",
+    "test": "node scripts/test.mjs",
+    "verify:package": "node scripts/verify-package.mjs && npm run check:compat -- --package",
+    "test:ui": "node scripts/check-ui.mjs",
+    "test:mermaid": "node scripts/check-mermaid.mjs",
+    "check:format": "prettier --check \"src/**/*.{ts,tsx,cts}\" \"tests/*.{ts,tsx,mjs}\" \"scripts/*.mjs\"",
+    "format": "prettier --write \"src/**/*.{ts,tsx,cts}\" \"tests/*.{ts,tsx,mjs}\" \"scripts/*.mjs\""
+  },
+  "exports": {
+    ".": "./lib/host.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib/*.js",
+    "data/skills/",
+    "data/skill-manifest.json",
+    "native/manifest.json",
+    "native/*/dev-doc-worker*",
+    "cordis.patch.yml",
+    "dev-doc.defaults.jsonc",
+    "locale/*.json",
+    "dev-doc-logo.svg",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "platforms": [
+        "win32"
+      ]
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "devDependencies": {
+    "@codemirror/lang-json": "6.0.2",
+    "@codemirror/lang-sql": "6.10.0",
+    "@codemirror/lang-xml": "6.1.0",
+    "@codemirror/lang-yaml": "6.1.4",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/legacy-modes": "6.5.5",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.3",
+    "@deepseek-ai/cordis": "4.3.0",
+    "@deepseek-ai/dsh-api-settings-controller": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-app-boot": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-brand": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-scope": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-subagent": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-subagent-spawn-in-process": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-tool-registry-native": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-tools": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-workspace": "0.4.0-rc.1",
+    "@lezer/highlight": "1.2.5",
+    "@milkdown/core": "7.5.0",
+    "@milkdown/plugin-listener": "7.5.0",
+    "@milkdown/preset-commonmark": "7.5.0",
+    "@milkdown/preset-gfm": "7.5.0",
+    "@milkdown/prose": "7.25.0",
+    "@types/jsdom": "^21.1.7",
+    "@types/node": "^26.6.12",
+    "@types/react": "19.3.2",
+    "@types/react-dom": "19.3.0",
+    "codemirror": "6.0.2",
+    "diff": "8.0.4",
+    "esbuild": "^0.28.2",
+    "jsdom": "^26.1.0",
+    "lightningcss": "^1.33.0",
+    "marked": "^18.4.1",
+    "mermaid": "12.4.1",
+    "parse5": "7.3.0",
+    "playwright": "^1.64.1",
+    "prettier": "3.8.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "semver": "7.8.5",
+    "smol-toml": "1.9.1",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "request": {
+    "scope": "1111111111111111111111111111111111111111111111111111111111111111",
+    "command": {
+      "op": "delivery",
+      "location": {
+        "id": "w",
+        "workspace": "/work",
+        "project": "docs",
+        "directory": "local-docs",
+        "path": "需求文档.md"
+      },
+      "change": "{\"revision\":0,\"facts\":{\"version\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"demand\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"design\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"rules\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"source\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"policy\":\"1111111111111111111111111111111111111111111111111111111111111111\",\"matched\":true,\"hasDemand\":true,\"hasDesign\":false,\"compatible\":false,\"ready\":true,\"document\":\"1111111111111111111111111111111111111111111111111111111111111111\"},\"change\":{\"action\":\"inspect\"}}"
+    }
+  },
+  "response": {
+    "kind": "delivery",
+    "data": "{\"revision\":0,\"paused\":false,\"automatic\":false,\"next\":\"solution\",\"stage\":\"requirement\",\"reason\":\"saved\",\"plan\":0,\"approved\":false,\"confirmed\":false,\"current\":false,\"drafts\":[],\"impact\":[],\"runs\":[],\"ready\":true,\"writer\":null,\"events\":[],\"release\":null}"
+  }
+}

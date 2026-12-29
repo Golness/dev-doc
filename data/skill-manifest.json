@@ -1,0 +1,190 @@
+{
+  "asd-ste100": {
+    "description": "Use when English text must be parsed without a human to resolve ambiguity — tool descriptions, error messages, inter-agent instructions, system prompts, status reports — and misreading has a real cost, or when text reads as dense, hedged, or easy to misparse. Triggers: disambiguate, STE100 rewrite, apply Simplified Technical English, plain-language rewrite, controlled-language rewrite, rewrite so an agent cannot misread this. Not for creative or marketing copy.",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 1075,
+        "sha256": "d3c674e8592076c9021a59b55177adbcba6fd7e1710082becb922522b22ec672"
+      },
+      {
+        "path": "README.md",
+        "size": 9712,
+        "sha256": "2ebf175444b18d30ff2d8c3dbe0eb3f8d7ca82703992e7f296ac43209794fe3d"
+      },
+      {
+        "path": "SKILL.md",
+        "size": 16418,
+        "sha256": "39940a0db3d185416edfd757eff4c971006d8f59ad39715295b150b552344342"
+      },
+      {
+        "path": "examples/before-after.md",
+        "size": 7649,
+        "sha256": "78cb9afd26000c6f76bda5669e331d6539db499d102a3afabdfb1d21cd903128"
+      },
+      {
+        "path": "examples/linter-edge-cases.md",
+        "size": 223,
+        "sha256": "b6cc08af876014453b0c72d26ee4bfaeed1e9a154b5046947392752911ce1774"
+      },
+      {
+        "path": "references/writing-rules.md",
+        "size": 4891,
+        "sha256": "4b92c86bf803f9f54e069767d34dc7356fbb95fb52a3f28476093917c608c102"
+      },
+      {
+        "path": "scripts/ste-lint.py",
+        "size": 39118,
+        "sha256": "fff04bf85c1e8bd8dc69dcedc63a5d88ed513dfa24e505f9cb8318a4596c99cd"
+      }
+    ],
+    "digest": "da9c81c1ccf831175fe449f0d259cbe90e23ccdb9b7e7373a7ac5d5f9ab461d0"
+  },
+  "development-standards": {
+    "description": "开发、修改、重构和测试时发现项目规范并对照实际变更复查，评审或查询时给出有效条款依据。按用户要求维护开发规范、发布到 OpenViking 并重读当前会话。",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 1090,
+        "sha256": "3a77400d7e1e4bcbe344a67d1317b78142b526c3d8729ed68db2286dd1ce7b2c"
+      },
+      {
+        "path": "README.md",
+        "size": 4318,
+        "sha256": "bf50f1dcd9a9247be2ecd6cda2850fa5d85aa36c8be1a0935cd06e72f9aa9901"
+      },
+      {
+        "path": "SKILL.md",
+        "size": 1956,
+        "sha256": "b26162f59b833332f57eaf9f6770579852ac340a95bbb66c4349dbded988f543"
+      },
+      {
+        "path": "assets/PROJECT_AGENTS_SECTION.md",
+        "size": 1899,
+        "sha256": "0894a35fb8b74990181523e90127077efd57c823778d0f823a3833b482f08a69"
+      },
+      {
+        "path": "assets/config.example.json",
+        "size": 209,
+        "sha256": "72b7117a9d8861dead0b2d30a3de5a7e6d7fcc39d7651701136b172398a3bf9f"
+      },
+      {
+        "path": "devdoc.json",
+        "size": 427,
+        "sha256": "bffcc60af237cc59e993c1809f2ef66f280e7cae0e51baf2ec5e76696fce5486"
+      },
+      {
+        "path": "references/apply.md",
+        "size": 3020,
+        "sha256": "5391a4c9f6c459566e25d31ab65e6f5f3fe8f14cb579875a8e89f4bd0fb815a2"
+      },
+      {
+        "path": "references/configuration.md",
+        "size": 2387,
+        "sha256": "b004d14fcca27378b500c2529d6deb6e2b4ed879c9e28e6e2765222967ef12f1"
+      },
+      {
+        "path": "references/execution.md",
+        "size": 1990,
+        "sha256": "ca255a043f6aba263425e8bb7a09e411664e29bf738aa11a8ff118cd45d0a9e4"
+      },
+      {
+        "path": "references/resource-protocol.md",
+        "size": 5481,
+        "sha256": "a8631492df7c3610cdbcd63d7b7115f3315b5dd6939a7d8046530839d014a1f0"
+      },
+      {
+        "path": "references/review.md",
+        "size": 2203,
+        "sha256": "ed4d84e669c852cea8acf12fc5b0bfd36afa8ee77f29b551762fc4c8033c2bef"
+      },
+      {
+        "path": "references/sync-tool.md",
+        "size": 5938,
+        "sha256": "6b60deb1ca020e54b488f4843e2ef962710511ed30d376cffc0c1c158fcb8605"
+      },
+      {
+        "path": "references/update.md",
+        "size": 6067,
+        "sha256": "797586ab4edb206db78c82186707c537720df0171ffb1f82322914039d438fe5"
+      },
+      {
+        "path": "scripts/items.py",
+        "size": 3746,
+        "sha256": "f16432bfc0358ecf19aec8862eed3cb1548a206a70310d0ddffcf5b500b58a45"
+      },
+      {
+        "path": "scripts/openviking.py",
+        "size": 37108,
+        "sha256": "55dc40444fbfd6f33b0d07c61c72f5c1e75d3bfcdd1026475e1a1c7ec66a0993"
+      },
+      {
+        "path": "scripts/project_index.py",
+        "size": 9726,
+        "sha256": "a228891be2bb178c725ab536eb05fd15f3941671f1597a6dcf34a131059cbb53"
+      },
+      {
+        "path": "scripts/protocol.py",
+        "size": 474,
+        "sha256": "943737bd536a81a0f13045b2b02fc1e50445489f08076a94dcace4b3f82ebf57"
+      },
+      {
+        "path": "scripts/settings.py",
+        "size": 4642,
+        "sha256": "4591f2cb99431d23dfc5baaf92f7192edd51b9b9220875b8a66d93ecd0332143"
+      }
+    ],
+    "digest": "c19e327183b747367934f2623074d9a3a55c46f6550ac561841312eaa560fd68"
+  },
+  "trace-diagnose": {
+    "description": "仅需 traceId 和环境即可开始排查，问题现象可选。结合 Elasticsearch 日志、相关源码及 Alibaba Cloud DMS 只读数据和表结构定位接口异常、SQL 错误、慢查询或数据不一致。支持根据业务 ID、消息 ID、 服务和时间窗多轮扩展取证。仅下载日志或生成完整接口逻辑 HTML 报告时使用 trace-insight。",
+    "files": [
+      {
+        "path": "LICENSE",
+        "size": 1090,
+        "sha256": "3a77400d7e1e4bcbe344a67d1317b78142b526c3d8729ed68db2286dd1ce7b2c"
+      },
+      {
+        "path": "README.md",
+        "size": 5551,
+        "sha256": "d6cf8be48d769209a13738c7601e79149a8c8f6fda3653f5a460ccaa5f05067a"
+      },
+      {
+        "path": "SKILL.md",
+        "size": 12904,
+        "sha256": "34a6df45bb93fc82000258aab7c1e983223a984645ff891fe6c67903f583abc3"
+      },
+      {
+        "path": "devdoc.json",
+        "size": 1256,
+        "sha256": "54c5b9a86805b6132744d1975744bca8d14fb54b1e9af9f22ac45fbf15c6b3d0"
+      },
+      {
+        "path": "evals/scenarios.md",
+        "size": 4539,
+        "sha256": "61e786fda26d67623ad05e59d15de1a162963010621e30a000ef51d18f88ef68"
+      },
+      {
+        "path": "references/databases.json",
+        "size": 3,
+        "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+      },
+      {
+        "path": "references/dms.md",
+        "size": 6286,
+        "sha256": "6b4835a477b37a9d99c236167aae838fd93dd01a52159cf6e0668c2fd62343e1"
+      },
+      {
+        "path": "references/es-investigation.md",
+        "size": 6380,
+        "sha256": "0e0d46d1319430e6f720c36fc3a44b5162698b7d10c5a44beb12b80b40f75a2f"
+      },
+      {
+        "path": "references/investigation.md",
+        "size": 7773,
+        "sha256": "6ac25ef13d14eb8fba42a5e4ef7192221d6673f19db869593f4fde68bdd7ed89"
+      }
+    ],
+    "digest": "1b8331628156386b880c0303e46159ab1516b7f2a2a93e5ecf530a6b85b767b8"
+  }
+}

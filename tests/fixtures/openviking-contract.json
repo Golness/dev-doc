@@ -1,0 +1,168 @@
+{
+  "projectLookup": {
+    "status": "ready",
+    "id": "devdoc",
+    "scopes": ["projects/devdoc", "rust"],
+    "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "required": ["DEV-001"],
+    "eligible": ["RUST-001"],
+    "scenes": [{ "ids": ["RUST-001"], "when": "Rust code" }],
+    "readAlso": { "DEV-001": ["RUST-001"] }
+  },
+  "connection": {
+    "baseUrl": "http://127.0.0.1:1933",
+    "authMode": "identity",
+    "account": "dev-doc",
+    "user": "local-user",
+    "rootUri": "viking://resources/dev-doc",
+    "apiKey": ""
+  },
+  "selection": {
+    "id": "a",
+    "workspaceName": "demo-system",
+    "workspace": "C:/workspace",
+    "directory": "guide",
+    "path": "design.md",
+    "expectedProjectPath": "docs"
+  },
+  "publication": [
+    {
+      "workspaceName": "demo-system",
+      "branch": "feature/alice/2026-12-15-示例书库-标签管理",
+      "directory": "alice/2026-12-15-示例书库-标签管理",
+      "path": "技术方案.md",
+      "uri": "viking://resources/dev-doc/current/projects/demo-system/2026-12-15/示例书库-标签管理/技术方案.md"
+    },
+    {
+      "workspaceName": "demo-system",
+      "branch": "hotfix/alice/2026-12-16-修复标签",
+      "directory": "alice/2026-12-16-修复标签",
+      "path": "sql/修复.sql",
+      "uri": "viking://resources/dev-doc/current/projects/demo-system/2026-12-16/修复标签/sql/修复.sql"
+    }
+  ],
+  "resolverCommands": [
+    {
+      "operation": "standardTopics",
+      "stage": "design",
+      "projects": ["devdoc"],
+      "resolve": true,
+      "paths": [],
+      "codes": ["RUST-001"]
+    },
+    {
+      "operation": "standardTopics",
+      "stage": "review",
+      "projects": ["devdoc"],
+      "resolve": true,
+      "paths": [],
+      "codes": []
+    },
+    { "operation": "findStandards", "stage": "coding", "entries": ["rust"], "query": "输入校验" },
+    { "operation": "standardsRevision" }
+  ],
+  "standards": {
+    "locations": {
+      "rust/async.md": ["viking://resources/development-standards/current/rust/async/async.md"]
+    },
+    "catalog": {
+      "known": ["RUST-001", "RUST-002"],
+      "active": ["RUST-001"],
+      "invalid": [],
+      "deferred": ["RUST-002"],
+      "complete": true
+    },
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "files": [{ "path": "rust/async.md", "text": "# Async" }]
+  },
+  "operations": ["standards", "check", "status", "import", "remove"],
+  "invalidConnectionFields": ["password", "authorization"],
+  "invalidEnums": {
+    "authMode": ["identity"],
+    "mode": ["managed"],
+    "source": ["general"]
+  },
+  "invalidSelectionFields": ["targetUri", "rootUri"],
+  "check": {
+    "health": true,
+    "ready": true,
+    "initialized": true,
+    "error": null
+  },
+  "empty": {
+    "record": null,
+    "skipped": false,
+    "remote": null
+  },
+  "receipt": {
+    "record": {
+      "id": "task",
+      "path": "docs/guide/design.md",
+      "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "state": "succeeded",
+      "phase": "ready",
+      "originalUri": "viking://resources/dev-doc/original.md",
+      "indexedUri": "viking://resources/dev-doc/content.md",
+      "error": null,
+      "attempt": 1,
+      "updatedAt": 1
+    },
+    "skipped": false,
+    "remote": {
+      "uri": "viking://resources/dev-doc/content.md",
+      "exists": true
+    }
+  },
+  "absent": {
+    "record": null,
+    "skipped": false,
+    "remote": {
+      "uri": "viking://resources/dev-doc/content.md",
+      "exists": false
+    }
+  },
+  "management": {
+    "mode": "managed",
+    "pythonPath": "python",
+    "port": 1933,
+    "embedding": {
+      "model": "embedding-test",
+      "apiBase": "http://127.0.0.1:9999/v1",
+      "dimension": 2048
+    },
+    "vlm": {
+      "source": "custom",
+      "model": "vision-test",
+      "apiBase": "http://127.0.0.1:9999/v1"
+    },
+    "embeddingApiKey": "",
+    "vlmApiKey": ""
+  },
+  "runtime": {
+    "running": false,
+    "starting": false,
+    "version": null,
+    "pythonPath": "python",
+    "rootDir": "C:/profile/dev-doc/openviking",
+    "error": null
+  },
+  "doctor": {
+    "ok": true,
+    "checks": [
+      {
+        "id": "embedding-model",
+        "model": "embedding-test",
+        "ok": true
+      }
+    ]
+  },
+  "removal": {
+    "operation": "removeOpenViking",
+    "expectedRevision": "0123456789abcdef0123456789abcdef",
+    "workspaceId": "a",
+    "directory": "guide",
+    "path": "design.md",
+    "expectedProjectPath": "docs",
+    "expectedUri": "viking://resources/dev-doc/current/projects/demo-system/2026-12-15/guide/design.md"
+  }
+}

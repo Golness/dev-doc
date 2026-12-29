@@ -1,0 +1,11 @@
+[
+  { "override": {}, "valid": true },
+  { "override": { "imports": 1, "readyPollMs": 100, "modelCheckMs": 4000 }, "valid": true },
+  { "override": { "imports": 0 }, "valid": false },
+  { "override": { "requests": 17 }, "valid": false },
+  { "override": { "connectMs": "1000" }, "valid": false },
+  { "override": { "indexPollMs": 5000, "indexTimeoutMs": 2000 }, "valid": false },
+  { "override": { "readyPollMs": 4000, "readyTimeoutMs": 3000 }, "valid": false },
+  { "override": { "publishMs": 600001 }, "valid": false },
+  { "override": { "apiKey": "invalid" }, "valid": false }
+]

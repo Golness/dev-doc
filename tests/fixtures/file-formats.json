@@ -1,0 +1,61 @@
+{
+  "editable": [
+    {
+      "path": "query.sql",
+      "text": "SELECT id FROM users WHERE enabled = true;\r\n"
+    },
+    {
+      "path": "config.yaml",
+      "text": "server:\n  port: 8080\n"
+    },
+    {
+      "path": "config.yml",
+      "text": "server:\n  port: 8080\n"
+    },
+    {
+      "path": "data.json",
+      "text": "{ \"answer\": 42 }\n"
+    },
+    {
+      "path": "config.toml",
+      "text": "[server]\nport = 8080\n"
+    },
+    {
+      "path": "config.ini",
+      "text": "[server]\nport = 8080\n"
+    },
+    {
+      "path": "data.xml",
+      "text": "<server port=\"8080\" />\n"
+    },
+    {
+      "path": "notes.txt",
+      "text": "line 1\r\nline 2\r\n"
+    },
+    {
+      "path": "notes.text",
+      "text": "text\n"
+    },
+    {
+      "path": "notes.md",
+      "text": "# Heading\n"
+    },
+    {
+      "path": "notes.markdown",
+      "text": "# Heading\n"
+    },
+    {
+      "path": "UPPER.SQL",
+      "text": "SELECT 1;\n"
+    }
+  ],
+  "readonly": [
+    "image.bin",
+    "page.html",
+    "unknown.cfg",
+    "archive.zip",
+    "sql",
+    "json",
+    ".sql"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "command": {
+    "op": "taskPlan",
+    "target": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "version": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "change": "{\"action\":\"read\"}"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "scope": "test-scope",
+  "command": {
+    "op": "create",
+    "key": "k1",
+    "recipe": "fixture.v1",
+    "session": "s1",
+    "inputs": [
+      "revision1",
+      "revision2"
+    ],
+    "reduce": true,
+    "runs": 1
+  }
+}

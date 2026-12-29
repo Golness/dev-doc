@@ -1,0 +1,37 @@
+{
+  "valid": [
+    {
+      "input": {
+        "developer": "alice",
+        "date": "2026-12-14",
+        "title": "修复 报错!",
+        "createBranch": true,
+        "branchKind": "feature",
+        "expectedBranch": "develop",
+        "expectedHead": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expectedProjectPath": "docs"
+      },
+      "branch": "feature/alice/2026-12-14-修复-报错"
+    },
+    {
+      "input": {
+        "developer": "alice",
+        "date": "2026-12-14",
+        "title": "修复 报错!",
+        "createBranch": true,
+        "branchKind": "hotfix",
+        "expectedBranch": "develop",
+        "expectedHead": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "expectedProjectPath": "docs"
+      },
+      "branch": "hotfix/alice/2026-12-14-修复-报错"
+    }
+  ],
+  "invalidKinds": [
+    "fix",
+    "FEATURE",
+    "hotfix/",
+    "",
+    null
+  ]
+}

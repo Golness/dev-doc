@@ -1,0 +1,38 @@
+[
+  {
+    "label": "ascii boundary",
+    "unit": "a",
+    "count": 512,
+    "accepted": true
+  },
+  {
+    "label": "ascii overflow",
+    "unit": "a",
+    "count": 513,
+    "accepted": false
+  },
+  {
+    "label": "multibyte boundary",
+    "unit": "模",
+    "count": 170,
+    "accepted": true
+  },
+  {
+    "label": "multibyte overflow",
+    "unit": "模",
+    "count": 171,
+    "accepted": false
+  },
+  {
+    "label": "astral boundary",
+    "unit": "😀",
+    "count": 128,
+    "accepted": true
+  },
+  {
+    "label": "astral overflow",
+    "unit": "😀",
+    "count": 129,
+    "accepted": false
+  }
+]

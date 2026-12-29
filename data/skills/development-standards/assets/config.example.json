@@ -1,0 +1,10 @@
+{
+  "repo": "<STANDARDS_REPO_PATH>",
+  "url": "http://localhost:1933",
+  "account": "<ACCOUNT>",
+  "user": "<USER>",
+  "request_timeout": 50,
+  "task_timeout": 900,
+  "poll_interval": 2,
+  "read_workers": 4
+}

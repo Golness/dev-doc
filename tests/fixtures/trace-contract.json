@@ -1,0 +1,34 @@
+{
+  "request": {
+    "operation": "inspectSource",
+    "workspace": "workspace",
+    "id": "w",
+    "head": "1111111111111111111111111111111111111111",
+    "source": "src/Example.java"
+  },
+  "reply": {
+    "kind": "file",
+    "text": "class Example {}"
+  },
+  "caseRequest": {
+    "scope": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "command": {
+      "op": "traceCase",
+      "id": "w",
+      "workspace": "workspace",
+      "project": "docs",
+      "directory": "trace:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "promote": false
+    }
+  },
+  "caseReply": {
+    "kind": "traceCase",
+    "environment": "test",
+    "directory": "trace:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "head": "1111111111111111111111111111111111111111",
+    "branch": "main",
+    "destination": "hotfix/author/2026-12-24-trace-test-123456789abc",
+    "path": null,
+    "eligible": true
+  }
+}

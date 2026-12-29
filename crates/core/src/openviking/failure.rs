@@ -1,0 +1,133 @@
+//! Closed failure identities; transport codes are mapped without comparing Display text.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Failure {
+    GitChanged,
+    InvalidPath,
+    SourceUnavailable,
+    FileChanged,
+    FileTooLarge,
+    InvalidInput,
+    Auth,
+    BranchDateRequired,
+    Busy,
+    ConfigInvalid,
+    ConfigPathInvalid,
+    ConfigWriteFailed,
+    Conflict,
+    DestinationInvalid,
+    EmbeddingDimensionMismatch,
+    GeneralModelUnavailable,
+    IdentityMismatch,
+    IndexFailed,
+    Interrupted,
+    InvalidResponse,
+    InvalidState,
+    ModelConfigRequired,
+    ModelHttpFailed,
+    ModelNetworkFailed,
+    ModelResponseInvalid,
+    ModelResponseTooLarge,
+    ModelTimeout,
+    NotInstalled,
+    NotReady,
+    OriginalMismatch,
+    PortInUse,
+    ProcessExited,
+    ProcessFailed,
+    ProcessTimeout,
+    PythonNotFound,
+    PythonPathInvalid,
+    ReceiptFailed,
+    RemoteNotFile,
+    RemoteStartForbidden,
+    RemoveFailed,
+    ResponseTooLarge,
+    StaleAttempt,
+    StartTimeout,
+    StopFailed,
+    Storage,
+    TargetChanged,
+    TaskFailed,
+    Timeout,
+    Unavailable,
+    Upstream,
+    VersionInvalid,
+}
+impl Failure {
+    /// Stable identity for durable receipts and diagnostics, independent of HTTP.
+    pub const fn code(self) -> &'static str {
+        match self {
+            Self::GitChanged => "GIT_CHANGED",
+            Self::InvalidPath => "INVALID_PATH",
+            Self::SourceUnavailable => "OV_SOURCE_UNAVAILABLE",
+            Self::FileChanged => "FILE_CHANGED",
+            Self::FileTooLarge => "FILE_TOO_LARGE",
+            Self::InvalidInput => "INVALID_INPUT",
+            Self::Auth => "OV_AUTH",
+            Self::BranchDateRequired => "OV_BRANCH_DATE_REQUIRED",
+            Self::Busy => "OV_BUSY",
+            Self::ConfigInvalid => "OV_CONFIG_INVALID",
+            Self::ConfigPathInvalid => "OV_CONFIG_PATH_INVALID",
+            Self::ConfigWriteFailed => "OV_CONFIG_WRITE_FAILED",
+            Self::Conflict => "OV_CONFLICT",
+            Self::DestinationInvalid => "OV_DESTINATION_INVALID",
+            Self::EmbeddingDimensionMismatch => "OV_EMBEDDING_DIMENSION_MISMATCH",
+            Self::GeneralModelUnavailable => "OV_GENERAL_MODEL_UNAVAILABLE",
+            Self::IdentityMismatch => "OV_IDENTITY_MISMATCH",
+            Self::IndexFailed => "OV_INDEX_FAILED",
+            Self::Interrupted => "OV_INTERRUPTED",
+            Self::InvalidResponse => "OV_INVALID_RESPONSE",
+            Self::InvalidState => "OV_INVALID_STATE",
+            Self::ModelConfigRequired => "OV_MODEL_CONFIG_REQUIRED",
+            Self::ModelHttpFailed => "OV_MODEL_HTTP_FAILED",
+            Self::ModelNetworkFailed => "OV_MODEL_NETWORK_FAILED",
+            Self::ModelResponseInvalid => "OV_MODEL_RESPONSE_INVALID",
+            Self::ModelResponseTooLarge => "OV_MODEL_RESPONSE_TOO_LARGE",
+            Self::ModelTimeout => "OV_MODEL_TIMEOUT",
+            Self::NotInstalled => "OV_NOT_INSTALLED",
+            Self::NotReady => "OV_NOT_READY",
+            Self::OriginalMismatch => "OV_ORIGINAL_MISMATCH",
+            Self::PortInUse => "OV_PORT_IN_USE",
+            Self::ProcessExited => "OV_PROCESS_EXITED",
+            Self::ProcessFailed => "OV_PROCESS_FAILED",
+            Self::ProcessTimeout => "OV_PROCESS_TIMEOUT",
+            Self::PythonNotFound => "OV_PYTHON_NOT_FOUND",
+            Self::PythonPathInvalid => "OV_PYTHON_PATH_INVALID",
+            Self::ReceiptFailed => "OV_RECEIPT_FAILED",
+            Self::RemoteNotFile => "OV_REMOTE_NOT_FILE",
+            Self::RemoteStartForbidden => "OV_REMOTE_START_FORBIDDEN",
+            Self::RemoveFailed => "OV_REMOVE_FAILED",
+            Self::ResponseTooLarge => "OV_RESPONSE_TOO_LARGE",
+            Self::StaleAttempt => "OV_STALE_ATTEMPT",
+            Self::StartTimeout => "OV_START_TIMEOUT",
+            Self::StopFailed => "OV_STOP_FAILED",
+            Self::Storage => "OV_STORAGE",
+            Self::TargetChanged => "OV_TARGET_CHANGED",
+            Self::TaskFailed => "OV_TASK_FAILED",
+            Self::Timeout => "OV_TIMEOUT",
+            Self::Unavailable => "OV_UNAVAILABLE",
+            Self::Upstream => "OV_UPSTREAM",
+            Self::VersionInvalid => "OV_VERSION_INVALID",
+        }
+    }
+}
+impl std::fmt::Display for Failure {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.code())
+    }
+}
+
+impl Failure {
+    /// Preserve the original cause; only approved metadata may cross a reporting boundary.
+    pub fn with_source<E: std::error::Error + Send + Sync + 'static>(
+        self,
+        operation: &'static str,
+        source: E,
+    ) -> super::ImportError {
+        super::ImportError::External {
+            kind: self,
+            operation,
+            source: Box::new(source),
+        }
+    }
+}

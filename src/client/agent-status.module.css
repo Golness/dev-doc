@@ -1,0 +1,320 @@
+.status {
+  container-type: inline-size;
+  flex: none;
+  min-width: 0;
+  padding: 12px 16px;
+  border-top: 0.5px solid var(--dsw-alias-border-l1);
+}
+.progressSummary,
+.progressStage,
+.progressActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.progressStage {
+  flex: 1;
+  overflow-wrap: anywhere;
+  gap: 4px 8px;
+}
+.progressActions {
+  gap: 4px;
+  justify-content: flex-end;
+}
+.progressActions button {
+  width: auto;
+  min-height: 28px;
+  height: 28px;
+  white-space: nowrap;
+}
+.progressSummary [role='timer'],
+.progressStage span + span,
+.progressBody dt,
+.progressBody p {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+}
+.progressSummary [role='timer'] {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.progressBody {
+  margin-top: 8px;
+  padding-top: 8px;
+  max-height: min(180px, 30vh);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  border-top: 0.5px solid var(--dsw-alias-border-l1);
+}
+.progressBody dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 8px 16px;
+  margin: 0;
+}
+.progressBody dd {
+  margin: 0;
+}
+.progressBody p {
+  margin: 4px 0;
+  white-space: pre-wrap;
+  user-select: text;
+}
+.progressBody strong {
+  font-weight: 500;
+}
+.embedded {
+  container-type: inline-size;
+}
+.embedded .progressSummary {
+  gap: 4px 10px;
+}
+.embedded .progressActions {
+  gap: 0;
+}
+.embedded .progressActions button {
+  padding-inline: 6px;
+}
+@container (max-width: 440px) {
+  .progressSummary {
+    row-gap: 4px;
+  }
+  .progressActions {
+    width: 100%;
+  }
+  .progressActions button {
+    padding-inline: 4px;
+    gap: 4px;
+  }
+}
+.tray {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+  flex: none;
+  max-width: 60%;
+}
+.tray .trigger,
+.tray .reviewTrigger {
+  max-width: 100%;
+  height: 20px;
+  padding-inline: 4px;
+  gap: 5px;
+  font-size: 12px;
+}
+.tray .trigger {
+  color: var(--dsw-alias-label-secondary);
+}
+.tray .reviewTrigger {
+  min-width: 0;
+  flex-shrink: 1;
+}
+.reviewTrigger + .trigger {
+  flex: none;
+}
+.trigger > span,
+.reviewTrigger > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.trigger svg {
+  transform: rotate(-90deg);
+}
+.trigger[aria-expanded='true'] svg {
+  transform: rotate(90deg);
+}
+.pulse {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--dsw-alias-state-business-primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    animation: activity 1.5s ease-in-out infinite alternate;
+  }
+}
+@keyframes activity {
+  to {
+    opacity: 0.45;
+  }
+}
+.trayPanel {
+  position: absolute;
+  z-index: 12;
+  inset-inline-end: 8px;
+  bottom: calc(var(--devdoc-status-height) + 5px);
+  width: min(504px, calc(100% - 16px));
+  max-height: min(58dvh, 520px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  box-shadow: var(--dsw-elevation-panel);
+  border: 0;
+  border-radius: var(--dsw-radius-md);
+  text-align: start;
+  font: 400 13px/20px var(--dsw-font-family, system-ui, sans-serif);
+}
+.trayPanel > header,
+.titleLine,
+.outcome {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+.trayPanel > header {
+  padding: 7px 12px 7px 16px;
+  flex-wrap: wrap;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l1);
+}
+.trayPanel > header span,
+.location,
+.description,
+.history summary {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+.trayPanel > header button,
+.outcome button {
+  margin-inline-start: auto;
+}
+.taskList {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.task {
+  padding: 9px 16px;
+}
+.task + .task,
+.history {
+  border-top: 0.5px solid var(--dsw-alias-border-l1);
+}
+.task:has([data-row-action]) {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .task:has([data-row-action]):hover {
+    background: var(--dsw-alias-interactive-bg-hover);
+  }
+}
+.feature {
+  flex: none;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+.titleLine strong {
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.location {
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+.outcome {
+  font-size: 12px;
+}
+.description {
+  margin: 2px 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+.task[data-phase='failed'] .outcome {
+  color: var(--dsw-alias-state-error-primary);
+}
+.task[data-phase='review'] .outcome {
+  color: var(--dsw-alias-link);
+}
+.history summary {
+  padding: 8px 16px;
+}
+
+.trayPanel[data-expanded='true'] {
+  inset-inline: 0;
+  bottom: var(--devdoc-status-height);
+  width: 100%;
+  max-height: 75dvh;
+  border-radius: 0;
+}
+.resize {
+  height: 6px;
+  flex: none;
+  cursor: ns-resize;
+  touch-action: none;
+  background: var(--dsw-alias-border-l1);
+}
+.resize:focus-visible,
+.resize:hover {
+  background: var(--dsw-alias-state-business-primary);
+}
+.updates {
+  position: absolute;
+  z-index: 11;
+  inset-inline-end: 0;
+  bottom: var(--devdoc-status-height);
+  bottom: max(
+    var(--devdoc-status-height),
+    anchor(--devdoc-composer top, 0px),
+    anchor(--devdoc-page-actions top, 0px)
+  );
+  /* Keep the card shadow inside the scrollable stack, including in the light theme. */
+  box-sizing: border-box;
+  padding: 12px;
+  pointer-events: none;
+  width: min(344px, 100%);
+  display: grid;
+  gap: 8px;
+  max-height: 48dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.update:has([data-row-action]:enabled) {
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .update:has([data-row-action]:enabled):hover {
+    background: var(--dsw-alias-bg-layer-2);
+  }
+}
+.update {
+  pointer-events: auto;
+  box-sizing: border-box;
+  border-radius: 10px;
+  box-shadow: var(--dsw-elevation-panel);
+  padding: 12px 16px;
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  display: grid;
+  gap: 6px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.update > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.updates button {
+  pointer-events: auto;
+}
+.updates:focus-within {
+  pointer-events: auto;
+}
+
+.titleLine {
+  flex-wrap: wrap;
+}

@@ -1,0 +1,102 @@
+.stack,
+.thread,
+.board {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.board {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 24px;
+  padding-top: 16px;
+  border-top: 0.5px solid var(--dsw-alias-border-l1);
+}
+.stack p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.stack small {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}
+.bar,
+.grant {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.grant {
+  flex-wrap: nowrap;
+  align-items: flex-start;
+}
+.grant input {
+  flex: none;
+}
+.bar button[aria-pressed='true'] {
+  color: var(--dsw-alias-state-business-primary);
+  border-color: currentColor;
+}
+.thread {
+  border-top: 0.5px solid var(--dsw-alias-border-l1);
+  padding-block: 12px;
+  gap: 8px;
+}
+.thread [data-level='block'],
+.stack [role='alert'] {
+  color: var(--dsw-alias-state-error-primary);
+}
+.thread [data-level='question'] {
+  color: var(--dsw-alias-state-warn-label);
+}
+.reply {
+  padding-inline-start: 12px;
+}
+.code {
+  overflow: auto;
+  max-height: 32dvh;
+  border-radius: 8px;
+  border: 0.5px solid var(--dsw-alias-border-l1);
+}
+.code button[data-side] {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  min-height: 32px;
+  padding: 6px 8px;
+  align-items: start;
+  text-align: start;
+  border-radius: 0;
+  gap: 8px;
+}
+.code button[data-side='after'] {
+  background: var(--dsw-alias-file-diff-added-bg);
+}
+.code button[data-side='before'] {
+  background: var(--dsw-alias-file-diff-deleted-bg);
+}
+.code button[aria-pressed='true'],
+.code button[data-side]:hover {
+  outline: 1px solid var(--dsw-alias-state-business-primary);
+  outline-offset: -1px;
+}
+.code code,
+.snippet code {
+  font: 12px/20px var(--ds-font-family-code, ui-monospace, monospace);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.snippet {
+  display: grid;
+  gap: 4px;
+  padding-block: 4px;
+}
+@media (max-width: 760px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+}

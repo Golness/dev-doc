@@ -1,0 +1,71 @@
+{
+  "displayReply": {
+    "kind": "ruleDisplay",
+    "display": {
+      "library": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "rows": [
+        {
+          "id": "DEV-DOC-001",
+          "sources": ["scene", "read"],
+          "decision": "confirmed",
+          "when": "编辑需求"
+        }
+      ],
+      "evidence": [{ "id": "DEV-DOC-001", "reason": "需要编辑", "quote": "修改需求" }],
+      "stats": {
+        "discoveryMs": 1,
+        "judgmentMs": 2,
+        "activity": "submitted",
+        "facts": 1,
+        "scenes": 1,
+        "calls": 2,
+        "duplicates": 0,
+        "tokens": null,
+        "documents": 1,
+        "searches": 1,
+        "topics": 1,
+        "read": 1,
+        "searchMs": 1,
+        "agentMs": 3,
+        "totalMs": 5
+      }
+    }
+  },
+  "request": {
+    "operation": "applicableRules",
+    "id": "w",
+    "workspace": "/project",
+    "directory": "author/2026-12-24-Example",
+    "path": "Example-需求文档.md",
+    "expectedProjectPath": "docs",
+    "change": {
+      "action": "remove",
+      "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "codes": ["DEV-DOC-001"],
+      "catalog": {
+        "active": ["DEV-DOC-001"],
+        "known": ["DEV-DOC-001"],
+        "invalid": [],
+        "complete": true
+      }
+    }
+  },
+  "reply": {
+    "kind": "applicableRules",
+    "selected": [],
+    "added": [],
+    "excluded": ["DEV-DOC-001"],
+    "initialized": true,
+    "requirement": "Example",
+    "design": "",
+    "identity": {
+      "source": "declared",
+      "id": "devdoc"
+    },
+    "documentRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "fingerprint": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "verification": "verified",
+    "pending": null,
+    "revision": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  }
+}

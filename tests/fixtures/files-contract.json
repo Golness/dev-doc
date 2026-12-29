@@ -1,0 +1,231 @@
+{
+  "rules": {
+    "operation": "applicableRules",
+    "workspaceId": "a",
+    "directory": "guide",
+    "path": "guide-需求文档.md",
+    "expectedProjectPath": "docs",
+    "change": { "action": "read" }
+  },
+  "selection": {
+    "verification": "pending",
+    "fingerprint": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "pending": {
+      "document": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "fingerprint": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "library": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "add": ["RUST-TYPE-006"],
+      "remove": ["RUST-TYPE-004"],
+      "review": []
+    },
+    "identity": { "source": "declared", "id": "devdoc" },
+    "documentRevision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "kind": "applicableRules",
+    "selected": ["RUST-TYPE-004"],
+    "added": [],
+    "excluded": ["RUST-TYPE-005"],
+    "initialized": true,
+    "requirement": "输入校验",
+    "design": "",
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "putRequirement": {
+    "operation": "putRequirement",
+    "workspaceId": "a",
+    "directory": "guide",
+    "branch": "feature/dev/2026-12-24-guide",
+    "expectedProjectPath": "docs",
+    "part": "comments",
+    "base64": "YWJj"
+  },
+  "replaceRequirement": {
+    "operation": "replaceRequirement",
+    "workspaceId": "a",
+    "directory": "guide",
+    "branch": "feature/dev/2026-12-24-guide",
+    "expectedProjectPath": "docs",
+    "expectedRevision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "serial": "DEMO-10001",
+    "body": "Hello",
+    "comments": "None",
+    "attachments": "None",
+    "raw": "{}"
+  },
+  "requirementStored": { "kind": "requirementStored", "source": "评论.md" },
+  "list": {
+    "operation": "listFiles",
+    "workspaceId": "a",
+    "directory": "guide"
+  },
+  "read": {
+    "operation": "readFile",
+    "workspaceId": "a",
+    "directory": "guide",
+    "path": "nested/design.md",
+    "expectedProjectPath": "docs"
+  },
+  "change": {
+    "operation": "changeEntry",
+    "workspaceId": "a",
+    "expectedProjectPath": "docs",
+    "directory": "guide",
+    "path": "nested/design.md",
+    "change": { "action": "renameFile", "name": "new.md", "expected": "first" }
+  },
+  "receipt": { "kind": "entryChanged", "path": "nested/design.md" },
+  "files": {
+    "kind": "files",
+    "files": [
+      {
+        "path": "nested/design.md",
+        "size": 28,
+        "modified": 1797206400000
+      },
+      { "path": "empty-folder", "size": 0, "modified": null, "folder": true }
+    ]
+  },
+  "empty": {
+    "kind": "file",
+    "text": ""
+  },
+  "text": {
+    "kind": "file",
+    "text": "# 设计\n\n完整正文"
+  },
+  "invalid": [
+    {
+      "operation": "readFile",
+      "workspaceId": "a",
+      "directory": "guide",
+      "expectedProjectPath": "docs"
+    },
+    {
+      "operation": "listFiles",
+      "workspaceId": "a",
+      "directory": "guide",
+      "workspace": "C:/outside"
+    },
+    {
+      "operation": "writeFile",
+      "workspaceId": "a",
+      "directory": "guide",
+      "path": "nested/design.md",
+      "text": 42,
+      "expectedText": "# 设计\n\n完整正文",
+      "expectedProjectPath": "docs"
+    },
+    {
+      "operation": "writeFile",
+      "workspaceId": "a",
+      "directory": "guide",
+      "path": "nested/design.md",
+      "text": "# 更新\n",
+      "expectedProjectPath": "docs"
+    },
+    {
+      "operation": "readFile",
+      "workspaceId": "a",
+      "directory": "guide",
+      "path": "nested/design.md"
+    },
+    {
+      "operation": "writeFile",
+      "workspaceId": "a",
+      "directory": "guide",
+      "path": "nested/design.md",
+      "text": "# 更新\n",
+      "expectedText": "# 设计\n\n完整正文"
+    },
+    {
+      "operation": "readImage",
+      "workspaceId": "a",
+      "directory": "guide",
+      "path": "nested/design.md",
+      "expectedProjectPath": "docs",
+      "source": "assets/images/febbdc94c598376390cc29606552a54f0482de419e1c0059866f1c8b749a3344.png",
+      "workspace": "C:/outside"
+    },
+    {
+      "operation": "putImage",
+      "workspaceId": "a",
+      "directory": "guide",
+      "path": "nested/design.md",
+      "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgmHnmPwAEZwJlSR4rqAAAAABJRU5ErkJggg=="
+    },
+    {
+      "operation": "writeFile",
+      "workspaceId": "a",
+      "directory": "guide",
+      "path": "topic-需求文档.md",
+      "text": "# 更新\n",
+      "expectedText": 42,
+      "expectedProjectPath": "docs",
+      "expectedBranch": "hotfix/alice/2026-12-17-topic"
+    },
+    {
+      "operation": "writeFile",
+      "workspaceId": "a",
+      "directory": "guide",
+      "path": "topic-需求文档.md",
+      "text": "# 更新\n",
+      "expectedText": null,
+      "expectedProjectPath": "docs",
+      "expectedBranch": 42
+    }
+  ],
+  "write": {
+    "operation": "writeFile",
+    "workspaceId": "a",
+    "directory": "guide",
+    "path": "nested/design.md",
+    "text": "# 更新\n",
+    "expectedText": "# 设计\n\n完整正文",
+    "expectedProjectPath": "docs"
+  },
+  "putImage": {
+    "operation": "putImage",
+    "workspaceId": "a",
+    "directory": "guide",
+    "path": "nested/design.md",
+    "expectedProjectPath": "docs",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgmHnmPwAEZwJlSR4rqAAAAABJRU5ErkJggg=="
+  },
+  "readImage": {
+    "operation": "readImage",
+    "workspaceId": "a",
+    "directory": "guide",
+    "path": "nested/design.md",
+    "expectedProjectPath": "docs",
+    "source": "assets/images/febbdc94c598376390cc29606552a54f0482de419e1c0059866f1c8b749a3344.png"
+  },
+  "imageStored": {
+    "kind": "imageStored",
+    "source": "assets/images/febbdc94c598376390cc29606552a54f0482de419e1c0059866f1c8b749a3344.png"
+  },
+  "image": {
+    "kind": "image",
+    "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgmHnmPwAEZwJlSR4rqAAAAABJRU5ErkJggg==",
+    "contentType": "image/png"
+  },
+  "createWriting": {
+    "operation": "writeFile",
+    "workspaceId": "a",
+    "directory": "guide",
+    "path": "topic-需求文档.md",
+    "text": "# 更新\n",
+    "expectedText": null,
+    "expectedProjectPath": "docs",
+    "expectedBranch": "hotfix/alice/2026-12-17-topic"
+  },
+  "saveWriting": {
+    "operation": "writeFile",
+    "workspaceId": "a",
+    "directory": "guide",
+    "path": "topic-需求文档.md",
+    "text": "# 更新\n",
+    "expectedText": "original",
+    "expectedProjectPath": "docs",
+    "expectedBranch": "hotfix/alice/2026-12-17-topic"
+  }
+}

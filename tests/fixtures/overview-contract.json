@@ -1,0 +1,29 @@
+{
+  "request": {
+    "scope": "owner",
+    "command": {
+      "op": "overview",
+      "id": "a",
+      "workspace": "C:/sandbox/demo-library",
+      "project": "docs",
+      "after": 0
+    }
+  },
+  "response": {
+    "kind": "overview",
+    "rows": [
+      {
+        "job": null,
+        "directory": "local-docs",
+        "path": "图书标签管理优化-需求文档.md",
+        "stage": "coding",
+        "reason": "blocker",
+        "done": 2,
+        "total": 2,
+        "updated": 1750000000000,
+        "version": 2
+      }
+    ],
+    "next": 0
+  }
+}

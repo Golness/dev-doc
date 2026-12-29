@@ -1,0 +1,51 @@
+.viewer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  gap: 8px;
+}
+.actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.scale {
+  min-width: 5.5ch;
+  text-align: center;
+}
+.actions .copy {
+  min-width: 12ch;
+}
+.feedback {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 8px;
+  max-width: 100%;
+  padding: 4px 8px;
+  background: var(--dsw-alias-bg-layer-1);
+  overflow-wrap: anywhere;
+}
+.stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  background: var(--dsw-alias-bg-base);
+  border-radius: 8px;
+}
+.stage img {
+  max-width: 100%;
+  max-height: 100%;
+  cursor: grab;
+  user-select: none;
+}
+.stage img:active {
+  cursor: grabbing;
+}

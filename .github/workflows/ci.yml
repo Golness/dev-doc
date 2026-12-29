@@ -1,0 +1,121 @@
+name: Windows verification
+
+on:
+  push:
+    branches-ignore:
+      - release
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    outputs:
+      package-sha256: ${{ steps.package.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.3'
+          cache: npm
+      - uses: dtolnay/rust-toolchain@1.95.0
+        with:
+          components: rustfmt, clippy
+      - uses: actions/checkout@v4
+        with:
+          repository: deepseek-ai/deepseek-harness
+          ref: a27af8b2726eccfcbdbffc1c79b5100248bb81bc
+          path: .cache/dsh-source
+          persist-credentials: false
+      - run: npm ci
+      - run: npm run check:compat
+      - run: npm run check:harness -- .cache/dsh-source
+      - run: npm run test:harness
+      - run: cargo fmt --all -- --check
+      - run: cargo check --workspace --all-targets --locked
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+      - run: npm run typecheck
+      - run: npm run check:format
+      - run: npm run build:native
+      - run: npm run check:protocol
+      - run: npx playwright install chromium
+      - run: npm run test:mermaid
+      - run: npm run test:ui
+      - run: npm run bundle
+      - run: npm run verify:package
+      - name: Record the verified package digest
+        id: package
+        shell: pwsh
+        run: |
+          $version = (Get-Content -Raw package.json | ConvertFrom-Json).version
+          $hash = Get-FileHash -LiteralPath "dist/local-dev-doc-$version.tgz" -Algorithm SHA256
+          "sha256=$($hash.Hash.ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: windows-evidence
+          include-hidden-files: true
+          path: |
+            .cache/ui/*.png
+            dist/*.tgz
+
+  publish:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency:
+      group: dev-doc-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-evidence
+          path: ${{ runner.temp }}/evidence
+      - name: Publish the verified Windows bundle to release
+        shell: bash
+        env:
+          PACKAGE_SHA256: ${{ needs.verify.outputs.package-sha256 }}
+        run: |
+          set -euo pipefail
+          version=$(jq -er '.version' package.json)
+          archive="$RUNNER_TEMP/evidence/dist/local-dev-doc-$version.tgz"
+          printf '%s  %s\n' "$PACKAGE_SHA256" "$archive" | sha256sum --check -
+
+          # Only the npm package tree goes into Git, without the package/ wrapper.
+          staging=$(mktemp -d .release-XXXXXXXX)
+          tar -xzf "$archive" -C "$staging"
+          git add --force -- "$staging/package"
+          tree=$(git write-tree --prefix="$staging/package/")
+
+          # Retain release history, but never inherit files from main or an older package.
+          parent=()
+          release=$(git ls-remote --heads origin refs/heads/release)
+          if [[ -n "$release" ]]; then
+            git fetch --no-tags --depth=1 origin refs/heads/release
+            if [[ $(git rev-parse 'FETCH_HEAD^{tree}') == "$tree" ]]; then
+              echo "The verified package is already published."
+              exit 0
+            fi
+            parent=(-p FETCH_HEAD)
+          fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Publish DevDoc $version from $GITHUB_SHA")
+          main=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [[ "$main" != "$GITHUB_SHA" ]]; then
+            echo "Skipping a superseded main build."
+            exit 0
+          fi
+          git push origin "$commit:refs/heads/release"

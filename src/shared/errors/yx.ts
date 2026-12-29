@@ -1,0 +1,15 @@
+export const yxErrors = {
+  invalid: 'YX_INVALID',
+  number: 'YX_NUMBER',
+  format: 'YX_FORMAT',
+  draft: 'YX_DRAFT',
+  config: 'YX_CONFIG',
+  limit: 'YX_LIMIT',
+  api: 'YX_API',
+  download: 'YX_DOWNLOAD',
+  notImported: 'YX_NOT_IMPORTED',
+  org: 'YX_ORG',
+  mismatch: 'YX_MISMATCH',
+  exists: 'YX_EXISTS',
+  denied: 'YX_DENIED',
+} as const;

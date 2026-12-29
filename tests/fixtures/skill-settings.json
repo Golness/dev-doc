@@ -1,0 +1,18 @@
+{
+  "request": {
+    "operation": "skillSettings",
+    "id": "w",
+    "workspace": "/demo",
+    "name": "trace-diagnose",
+    "update": {
+      "expected": 0,
+      "document": "{\"source\":\"bundled\",\"profiles\":{}}"
+    }
+  },
+  "reply": {
+    "kind": "skillSettings",
+    "revision": 1,
+    "document": "{\"source\":\"bundled\",\"profiles\":{}}",
+    "conflict": false
+  }
+}

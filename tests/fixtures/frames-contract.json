@@ -1,0 +1,10 @@
+{
+  "cases": [
+    { "text": "a", "repeat": 65525, "accepted": true },
+    { "text": "a", "repeat": 65526, "accepted": false },
+    { "text": "\n", "repeat": 32762, "accepted": true },
+    { "text": "\n", "repeat": 32763, "accepted": false },
+    { "text": "中", "repeat": 21841, "accepted": true },
+    { "text": "中", "repeat": 21842, "accepted": false }
+  ]
+}
