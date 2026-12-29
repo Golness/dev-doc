@@ -41,14 +41,13 @@ jobs:
       - run: cargo check --workspace --all-targets --locked
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked
-      - run: npm run typecheck
       - run: npm run check:format
-      - run: npm run build:native
-      - run: npm run check:protocol
+      - run: npm run bundle
+      # Workspace tests cover Rust fixtures; verify:package runs the TS suite against the archive.
+      - run: npm run check:protocol -- --versions-only
       - run: npx playwright install chromium
       - run: npm run test:mermaid
       - run: npm run test:ui
-      - run: npm run bundle
       - run: npm run verify:package
       - name: Record the verified package digest
         id: package

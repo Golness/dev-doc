@@ -1,10 +1,13 @@
 import { build } from 'esbuild';
 import { spawnSync } from 'node:child_process';
 import { mkdir, access } from 'node:fs/promises';
+import { join } from 'node:path';
 import { css } from './css.mjs';
 
-await access('native/manifest.json');
-await import('./build.mjs');
+// Package verification must exercise the extracted files without rebuilding the local bundle.
+const packageRoot = process.env.DEVDOC_PACKAGE_ROOT;
+await access(join(packageRoot ?? process.cwd(), 'native/manifest.json'));
+if (packageRoot === undefined) await import('./build.mjs');
 await mkdir('.cache/tests', { recursive: true });
 const names = [
   'defaults',

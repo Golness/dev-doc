@@ -91,10 +91,13 @@ npm run test:mermaid
 ## 发布检查
 
 ```powershell
+cargo test --workspace --locked
 npm run bundle
-npm run check:protocol
+npm run check:protocol -- --versions-only
 npm run verify:package
 ```
+
+与 CI 一样，`bundle` 负责类型检查、原生编译和打包。`--versions-only` 只核对协议版本与 Worker 清单，双端样本由 Rust 工作区测试和验包时的完整 TypeScript 测试分别执行。单独调试协议时仍可用 `npm run check:protocol` 运行双端测试。
 
 封包检查验证发布入口和隔离 Host / Worker，不代替真实宿主的安装、启停与升级验证。
 
